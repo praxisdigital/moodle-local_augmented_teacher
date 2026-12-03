@@ -22,7 +22,7 @@ defined('MOODLE_INTERNAL') || die();
 
 use advanced_testcase;
 use context_course;
-use local_augmented_teacher\app\mergedmessages\RecipientIdentity;
+use local_augmented_teacher\app\mergedmessages\recipient_identity;
 use PHPUnit\Framework\Attributes\CoversClass;
 use stdClass;
 
@@ -33,7 +33,7 @@ use stdClass;
  * @copyright 2026 Praxis
  * @license http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
-#[CoversClass(RecipientIdentity::class)]
+#[CoversClass(recipient_identity::class)]
 final class recipient_identity_test extends advanced_testcase {
     /** Test that populated, empty, and unsaved fields all come back from Moodle DML. */
     public function test_projects_configured_identity_fields(): void {
@@ -55,7 +55,7 @@ final class recipient_identity_test extends advanced_testcase {
         ];
         $first = $generator->create_user($populated);
         $second = $generator->create_user(['idnumber' => 'A01']);
-        $identity = new RecipientIdentity(context_course::instance($course->id));
+        $identity = new recipient_identity(context_course::instance($course->id));
         $this->assertSame(array_keys($populated), $identity->get_fields());
 
         $sql = $identity->get_user_sql();
@@ -87,7 +87,7 @@ final class recipient_identity_test extends advanced_testcase {
         $this->setUser($student);
         set_config('showuseridentity', 'phone1,idnumber');
 
-        $identity = new RecipientIdentity(context_course::instance($course->id));
+        $identity = new recipient_identity(context_course::instance($course->id));
         $this->assertSame([], $identity->get_fields());
         $mappings = $identity->get_user_sql()->mappings;
         $this->assertArrayNotHasKey('phone1', $mappings);
@@ -101,7 +101,7 @@ final class recipient_identity_test extends advanced_testcase {
         $this->setAdminUser();
         set_config('showuseridentity', 'phone1');
         $course = self::getDataGenerator()->create_course();
-        $identity = new RecipientIdentity(context_course::instance($course->id));
+        $identity = new recipient_identity(context_course::instance($course->id));
 
         $this->assertSame('', $identity->get_value((object) ['phone1' => null], 'phone1'));
         $this->assertDebuggingNotCalled();

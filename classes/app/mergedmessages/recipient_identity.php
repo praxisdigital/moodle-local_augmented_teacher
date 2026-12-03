@@ -31,7 +31,7 @@ use stdClass;
  * @copyright 2026 Praxis
  * @license http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
-final class RecipientIdentity {
+final class recipient_identity {
     /** @var string[] Identity fields visible to the viewer in this course. */
     private array $fields;
 

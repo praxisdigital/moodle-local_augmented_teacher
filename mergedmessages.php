@@ -23,9 +23,9 @@
  * @copyright  (C) 2017 SmartLearning Inc https://www.smartlearning.dk
  */
 
-use local_augmented_teacher\app\mergedmessages\RecipientIdentity;
+use local_augmented_teacher\app\mergedmessages\recipient_identity;
 
-require_once(dirname(dirname(dirname(__FILE__))) . '/config.php');
+require_once(dirname(__FILE__, 3) . '/config.php');
 require_once($CFG->dirroot.'/user/lib.php');
 require_once($CFG->libdir.'/tablelib.php');
 require_once($CFG->libdir.'/filelib.php');
@@ -329,7 +329,7 @@ if ($bulkoperations && $mode === MODE_BRIEF) {
 $tablecolumns[] = 'userpic';
 $tablecolumns[] = 'fullname';
 
-$identity = new RecipientIdentity($context);
+$identity = new recipient_identity($context);
 $extrafields = $identity->get_fields();
 $tableheaders[] = get_string('userpic');
 $tableheaders[] = get_string('fullnameuser');
